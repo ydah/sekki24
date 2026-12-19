@@ -1,8 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
-  <title>sekki24</title>
-  <path fill="#2149a6" d="M22 4h36l19 23-6 33-31 18L9 60 3 27Z"/>
-  <path fill="#3b8cd8" d="M3 27 22 4h36l19 23-37-12Z"/>
-  <path fill="#18247b" d="M9 60 3 27l15 28 22 23Z"/>
-  <path fill="#296fd1" d="m71 60 6-33-15 28-22 23Z"/>
-  <path d="M48 40a8 8 0 1 1-16 0 8 8 0 1 1 16 0 M40 20v5M40 55v5M20 40h5M55 40h5M26 26l4 4M50 50l4 4M26 54l4-4M50 30l4-4" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" stroke-linecap="round" stroke-linejoin="round">
+  <title>sekki24 — Twenty-four solar terms</title>
+  <g transform="rotate(0 50 50)"><path stroke="#56A46A" stroke-width="4" fill="none" d="M50 6V17"/></g>
+  <g transform="rotate(15 50 50)"><path stroke="#56A46A" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(30 50 50)"><path stroke="#56A46A" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(45 50 50)"><path stroke="#56A46A" stroke-width="4" fill="none" d="M50 6V17"/></g>
+  <g transform="rotate(60 50 50)"><path stroke="#56A46A" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(75 50 50)"><path stroke="#56A46A" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(90 50 50)"><path stroke="#25A3B8" stroke-width="4" fill="none" d="M50 6V17"/></g>
+  <g transform="rotate(105 50 50)"><path stroke="#25A3B8" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(120 50 50)"><path stroke="#25A3B8" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(135 50 50)"><path stroke="#25A3B8" stroke-width="4" fill="none" d="M50 6V17"/></g>
+  <g transform="rotate(150 50 50)"><path stroke="#25A3B8" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(165 50 50)"><path stroke="#25A3B8" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(180 50 50)"><path stroke="#DE7334" stroke-width="4" fill="none" d="M50 6V17"/></g>
+  <g transform="rotate(195 50 50)"><path stroke="#DE7334" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(210 50 50)"><path stroke="#DE7334" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(225 50 50)"><path stroke="#DE7334" stroke-width="4" fill="none" d="M50 6V17"/></g>
+  <g transform="rotate(240 50 50)"><path stroke="#DE7334" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(255 50 50)"><path stroke="#DE7334" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(270 50 50)"><path stroke="#7183C4" stroke-width="4" fill="none" d="M50 6V17"/></g>
+  <g transform="rotate(285 50 50)"><path stroke="#7183C4" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(300 50 50)"><path stroke="#7183C4" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(315 50 50)"><path stroke="#7183C4" stroke-width="4" fill="none" d="M50 6V17"/></g>
+  <g transform="rotate(330 50 50)"><path stroke="#7183C4" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <g transform="rotate(345 50 50)"><path stroke="#7183C4" stroke-width="4" fill="none" d="M50 6V12"/></g>
+  <ellipse fill="#F2A63E" cx="50" cy="50" rx="28" ry="28"/>
+  <path fill="#E35C3E" d="M50 22A28 28 0 0 1 50 78Q27 64 50 50T50 22"/>
+  <ellipse fill="#FFF0AC" cx="50" cy="37" rx="5" ry="5"/>
+  <ellipse fill="#FFF0AC" cx="50" cy="63" rx="5" ry="5"/>
 </svg>
