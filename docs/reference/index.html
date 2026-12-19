@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reference Guide | sekki24</title>
+  <meta name="description" content="Calculate solar terms, microseasons, new moons and lunisolar dates in Ruby.">
+  <link rel="icon" href="../gem.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Project">
+    <a class="brand" href="../"><img src="../gem.svg" width="36" height="36" alt="">sekki24</a>
+    <a href="https://github.com/ydah/sekki24">GitHub <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="manual">
+  <aside><details open><summary>On this page</summary>
+<a href="#usage">Usage</a>
+<a href="#api">API</a>
+<a href="#timezones">Timezones</a>
+<a href="#precision">Precision</a>
+<a href="#command-line">Command line</a>
+<a href="#lunisolar-calendar-rules">Lunisolar calendar rules</a>
+<a href="#accuracy-and-implementation">Accuracy and implementation</a>
+</details></aside>
+  <article>
+    <h1>Reference Guide</h1>
+    <p>Examples and options from the <a href="https://github.com/ydah/sekki24#readme">sekki24 README on main</a>. Check the <a href="https://rubygems.org/gems/sekki24">published version</a> for release availability.</p>
+<h2 id="usage">Usage</h2>
+<h3>Solar terms</h3>
+<pre><code class="language-ruby">require &quot;sekki24&quot;
+
+# UTC is used unless tz: is supplied.
+terms = Sekki24.year(2026, tz: &quot;+09:00&quot;)
+terms.length # =&gt; 24
+
+risshun = Sekki24.term(2026, :risshun, tz: &quot;+09:00&quot;)
+risshun.name_ja   # =&gt; &quot;立春&quot;
+risshun.reading   # =&gt; &quot;りっしゅん&quot;
+risshun.name_en   # =&gt; &quot;Start of spring&quot;
+risshun.name_zh   # =&gt; &quot;立春&quot;
+risshun.longitude # =&gt; 315
+risshun.time      # =&gt; 2026-02-04 05:02... +0900
+risshun.to_date   # =&gt; #&lt;Date: 2026-02-04 ...&gt;
+
+Sekki24.current(Time.now, tz: &quot;+09:00&quot;)
+Sekki24.next_term(Time.now, tz: &quot;+09:00&quot;)
+Sekki24.prev_term(Time.now, tz: &quot;+09:00&quot;)
+Sekki24.on(Date.new(2026, 2, 4), tz: &quot;+09:00&quot;) # =&gt; 立春
+</code></pre>
+<h3>Microseasons and observances</h3>
+<pre><code class="language-ruby">microseasons = Sekki24.kou_year(2026, tz: &quot;+09:00&quot;)
+microseasons.length # =&gt; 72
+
+first = Sekki24.kou(2026, 1, tz: &quot;+09:00&quot;)
+first.name_ja # =&gt; &quot;東風解凍&quot;
+first.reading # =&gt; &quot;はるかぜこおりをとく&quot;
+
+observances = Sekki24.zassetsu_year(2026, tz: &quot;+09:00&quot;)
+observances.length # =&gt; 14
+Sekki24.zassetsu(2026, :summer_doyo, tz: &quot;+09:00&quot;)
+Sekki24.zassetsu_on(Date.new(2026, 2, 3), tz: &quot;+09:00&quot;)
+</code></pre>
+<p>The 14 observances include four doyo periods, Setsubun, both Higan periods,
+Hachijuhachiya, Nyubai, Hangesho, Nihyakutoka, Nihyakuhatsuka, and both
+Shanichi days. Doyo and Higan include their complete date ranges.</p>
+<p><code>kou_year</code> associates three microseasons with each solar term in the requested
+year. The final microseason can begin just after the Gregorian year boundary.</p>
+<h3>New moons and lunisolar dates</h3>
+<pre><code class="language-ruby">Sekki24.new_moons(2026, tz: &quot;+09:00&quot;)
+Sekki24.new_moon_before(Time.now)
+Sekki24.new_moon_after(Time.now)
+
+old_date = Sekki24.lunisolar(Date.new(2026, 2, 17), tz: &quot;+09:00&quot;)
+old_date.year          # =&gt; 2026
+old_date.month_name_ja # =&gt; &quot;正月&quot;
+old_date.day           # =&gt; 1
+old_date.leap?         # =&gt; false
+
+Sekki24.lunisolar_year(2026, tz: &quot;+09:00&quot;)
+Sekki24.gregorian(2026, 1, 1, tz: &quot;+09:00&quot;) # =&gt; 2026-02-17
+</code></pre>
+<h2 id="api">API</h2>
+<table>
+<thead>
+<tr>
+<th>Calendar</th>
+<th>Methods on <code>Sekki24</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Solar terms</td>
+<td><code>year</code>, <code>term</code>, <code>current</code>, <code>next_term</code>, <code>prev_term</code>, <code>on</code></td>
+</tr>
+<tr>
+<td>Microseasons</td>
+<td><code>kou_year</code>, <code>kou</code>, <code>current_kou</code>, <code>next_kou</code>, <code>prev_kou</code></td>
+</tr>
+<tr>
+<td>Observances</td>
+<td><code>zassetsu_year</code>, <code>zassetsu</code>, <code>zassetsu_on</code>, <code>current_zassetsu</code></td>
+</tr>
+<tr>
+<td>New moons</td>
+<td><code>new_moons</code>, <code>new_moon_before</code>, <code>new_moon_after</code>, <code>moon_longitude</code></td>
+</tr>
+<tr>
+<td>Lunisolar calendar</td>
+<td><code>lunisolar</code>, <code>lunisolar_year</code>, <code>gregorian</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>Term</code>, <code>Kou</code>, <code>Zassetsu</code>, <code>Lunisolar::Date</code>, and <code>Lunisolar::Month</code> are
+immutable value objects with <code>#to_h</code>. <code>Term</code>, <code>Kou</code>, and <code>Zassetsu</code> also
+implement <code>Comparable</code>.</p>
+<h2 id="timezones">Timezones</h2>
+<p><code>tz:</code> accepts:</p>
+<ul>
+<li>a UTC offset string such as <code>&quot;+09:00&quot;</code> or <code>&quot;-08:00&quot;</code>;</li>
+<li>an offset in seconds such as <code>32_400</code>; or</li>
+<li>an object responding to <code>utc_to_local(Time)</code>, such as a loaded
+<code>TZInfo::Timezone</code> instance.</li>
+</ul>
+<p>Named-zone daylight-saving rules are used only when the caller supplies a
+timezone object.</p>
+<h2 id="precision">Precision</h2>
+<pre><code class="language-ruby">Sekki24.year(2026, precision: :precise) # default, within one minute
+Sekki24.year(2026, precision: :fast)    # approximately within 20 minutes
+</code></pre>
+<p><code>:precise</code> is validated against the National Astronomical Observatory of Japan
+almanac. <code>precision:</code> applies to solar terms, microseasons, and supplementary
+observances. New-moon and lunisolar APIs always use the precise lunar model.</p>
+<p>Results are memoized. Use <code>Sekki24.clear_cache!</code> to clear all caches.</p>
+<h2 id="command-line">Command line</h2>
+<p>The executable prints text by default and supports JSON output:</p>
+<pre><code class="language-bash">sekki24 2026 --tz +09:00
+sekki24 2026 --tz +09:00 --format json
+sekki24 2026 --tz +09:00 --calendar kou
+sekki24 2026 --tz +09:00 --calendar zassetsu
+sekki24 2026 --tz +09:00 --calendar new-moons
+sekki24 2026 --tz +09:00 --calendar lunisolar
+</code></pre>
+<p>Run <code>sekki24 --help</code> for every option.</p>
+<h2 id="lunisolar-calendar-rules">Lunisolar calendar rules</h2>
+<p>Lunisolar months begin on the local civil date containing a new moon. When 13
+months occur between winter-solstice months, the first month without a
+principal solar term becomes a leap month.</p>
+<p>For the ambiguous 2033 case, Sekki24 prioritizes the winter-solstice month and
+uses the recommended leap eleventh month. The selected rule is available as
+<code>Sekki24::Lunisolar::Calendar::LEAP_MONTH_RULE</code>.</p>
+<p>Gregorian conversion is supported from 1900-01-01 through 2100-12-31. Lunar
+year 1899 is accepted only because its final months overlap the start of that
+range.</p>
+<p>The historical Tenpo calendar was abolished in 1873. This API is a modern
+astronomical reconstruction of its lunisolar rules, not an official Japanese
+civil calendar.</p>
+<h2 id="accuracy-and-implementation">Accuracy and implementation</h2>
+<ul>
+<li>UTC is converted to Terrestrial Time with the Espenak–Meeus ΔT polynomials.</li>
+<li>Solar longitude uses the IMCCE VSOP87D Earth series in precise mode and the
+Meeus Chapter 25 approximation in fast mode.</li>
+<li>Lunar longitude uses the principal Meeus periodic terms.</li>
+<li>Solar terms and new moons are solved numerically, with bisection fallbacks.</li>
+</ul>
+<p>Coefficients are embedded in the gem; no ephemeris or calendar data is fetched
+at runtime. Tests compare published solar terms, supplementary observances, and
+every 2026 new moon against National Astronomical Observatory of Japan values.
+They also cover all supported years, timezone boundaries, leap-month cases,
+and Gregorian/lunisolar round trips.</p>
+  </article>
+</main>
+<footer>
+  <a href="https://rubygems.org/gems/sekki24">RubyGems</a>
+  <a href="https://github.com/ydah/sekki24#readme">README</a>
+  <a href="https://github.com/ydah/sekki24/issues">Issues</a>
+</footer>
+</body>
+</html>
